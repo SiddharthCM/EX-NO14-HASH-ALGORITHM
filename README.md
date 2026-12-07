@@ -1,4 +1,7 @@
 # EX-NO14-HASH-ALGORITHM
+## Name: Siddharth CM
+## Date: 07-12-2026
+## Reg.no: 212225040413
 
 ## AIM:
 To implement HASH ALGORITHM
@@ -27,9 +30,44 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```.c
+#include <stdio.h>
 
+void computeHash(char message[], unsigned char *hash)
+{
+    *hash = 0;
+    for (int i = 0; message[i] != '\0'; i++)
+        *hash = (*hash ^ message[i]) + message[i];
+}
+
+int main()
+{
+    char message[256];
+    unsigned char hash;
+    unsigned int received;
+
+    printf("Enter the message: ");
+    scanf("%255s", message);
+
+    computeHash(message, &hash);
+
+    printf("Computed Hash (in hex): %02x\n", hash);
+
+    printf("Enter the received hash (in hex): ");
+    scanf("%x", &received);
+
+    if (hash == received)
+        printf("Hash verification successful. Message is unchanged.\n");
+    else
+        printf("Hash verification failed. Message has been altered.\n");
+
+    return 0;
+}
+
+```
 
 ## Output:
+<img width="1917" height="870" alt="Screenshot 2026-12-07 102843" src="https://github.com/user-attachments/assets/8fd4de76-dd99-413c-add2-6ba1689ee214" />
 
 ## Result:
 The program is executed successfully.
